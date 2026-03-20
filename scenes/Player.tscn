@@ -1,0 +1,113 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0x2y3x8y8v"]
+
+[ext_resource type="Script" path="res://scripts/Player.gd" id="1_x0x0x"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_y1y1y"]
+radius = 0.25
+height = 0.5
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cat"]
+albedo_color = Color(0.1, 0.1, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_whisker"]
+albedo_color = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_attack"]
+size = Vector3(1.5, 1.5, 1.5)
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_x0x0x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.25, 0)
+shape = SubResource("CapsuleShape3D_y1y1y")
+
+[node name="CSGCylinder3D" type="CSGCylinder3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.25, 0)
+radius = 0.25
+height = 0.6
+material = SubResource("StandardMaterial3D_cat")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.25)
+current = true
+
+[node name="AttackArea" type="Area3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.8)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Camera3D/AttackArea"]
+shape = SubResource("BoxShape3D_attack")
+
+[node name="ClimbRayCast" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+target_position = Vector3(0, 0, -0.6)
+
+[node name="UI" type="Control" parent="Camera3D"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CleanlinessLabel" type="Label" parent="Camera3D/UI"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -43.0
+offset_right = 200.0
+offset_bottom = -20.0
+grow_vertical = 0
+text = "Cleanliness: 100%"
+
+[node name="ControlsLabel" type="Label" parent="Camera3D/UI"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -200.0
+offset_top = -85.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Q - Attack
+E - Climb
+R - Groom"
+horizontal_alignment = 2
+
+[node name="PawBase" type="Node3D" parent="Camera3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, -0.2, -0.3)
+visible = false
+
+[node name="PawVisual" type="CSGSphere3D" parent="Camera3D/PawBase"]
+radius = 0.05
+radial_segments = 12
+rings = 6
+material = SubResource("StandardMaterial3D_cat")
+
+[node name="Whiskers" type="Node3D" parent="Camera3D"]
+
+[node name="WhiskerL1" type="CSGBox3D" parent="Camera3D/Whiskers"]
+transform = Transform3D(0.906308, 0.000000, -0.422618, 0.000000, 1.000000, 0.000000, 0.422618, 0.000000, 0.906308, -0.135946, -0.050000, -0.213393)
+size = Vector3(0.3, 0.005, 0.005)
+material = SubResource("StandardMaterial3D_whisker")
+
+[node name="WhiskerL2" type="CSGBox3D" parent="Camera3D/Whiskers"]
+transform = Transform3D(0.806707, 0.173648, -0.564863, -0.142244, 0.984808, 0.099601, 0.573576, 0.000000, 0.819152, -0.121006, -0.048663, -0.236036)
+size = Vector3(0.3, 0.005, 0.005)
+material = SubResource("StandardMaterial3D_whisker")
+
+[node name="WhiskerR1" type="CSGBox3D" parent="Camera3D/Whiskers"]
+transform = Transform3D(0.906308, 0.000000, 0.422618, 0.000000, 1.000000, 0.000000, -0.422618, 0.000000, 0.906308, 0.135946, -0.050000, -0.213393)
+size = Vector3(0.3, 0.005, 0.005)
+material = SubResource("StandardMaterial3D_whisker")
+
+[node name="WhiskerR2" type="CSGBox3D" parent="Camera3D/Whiskers"]
+transform = Transform3D(0.806707, -0.173648, 0.564863, 0.142244, 0.984808, 0.099601, -0.573576, 0.000000, 0.819152, 0.121006, -0.048663, -0.236036)
+size = Vector3(0.3, 0.005, 0.005)
+material = SubResource("StandardMaterial3D_whisker")

@@ -1,0 +1,208 @@
+[gd_scene load_steps=15 format=3 uid="uid://bsm6s0v4t2k1n"]
+
+[ext_resource type="PackedScene" uid="uid://b0x2y3x8y8v" path="res://scenes/Player.tscn" id="1_a2b3c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_d1e2f"]
+size = Vector3(100, 1, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g3h4i"]
+albedo_color = Color(0.2, 0.5, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_j5k6l"]
+material = SubResource("StandardMaterial3D_g3h4i")
+size = Vector3(100, 1, 100)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_house"]
+albedo_color = Color(0.8, 0.7, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_roof"]
+albedo_color = Color(0.7, 0.2, 0.2, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trunk"]
+albedo_color = Color(0.4, 0.25, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_leaves"]
+albedo_color = Color(0.15, 0.4, 0.15, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fence"]
+albedo_color = Color(0.6, 0.6, 0.6, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flower1"]
+albedo_color = Color(0.9, 0.1, 0.4, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flower2"]
+albedo_color = Color(0.9, 0.8, 0.1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_terrain"]
+albedo_color = Color(0.25, 0.55, 0.25, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_flower"]
+radius = 0.2
+
+[node name="Main" type="Node3D"]
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_d1e2f")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_j5k6l")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Player" parent="." instance=ExtResource("1_a2b3c")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Environment" type="Node3D" parent="."]
+
+[node name="House" type="Node3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -10)
+
+[node name="Base" type="CSGBox3D" parent="Environment/House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+use_collision = true
+size = Vector3(8, 4, 6)
+material = SubResource("StandardMaterial3D_house")
+
+[node name="Roof" type="CSGPolygon3D" parent="Environment/House"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 4, 3.5)
+use_collision = true
+polygon = PackedVector2Array(0, 0, 4.5, 3, 9, 0)
+depth = 7.0
+material = SubResource("StandardMaterial3D_roof")
+
+[node name="Terrain" type="Node3D" parent="Environment"]
+
+[node name="Hill1" type="CSGSphere3D" parent="Environment/Terrain"]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0, 0, 0, 1, 15, -1, -15)
+use_collision = true
+radius = 8.0
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_terrain")
+
+[node name="Hill2" type="CSGSphere3D" parent="Environment/Terrain"]
+transform = Transform3D(1, 0, 0, 0, 0.6, 0, 0, 0, 1, -20, -1.5, 10)
+use_collision = true
+radius = 12.0
+radial_segments = 16
+rings = 8
+material = SubResource("StandardMaterial3D_terrain")
+
+[node name="Trees" type="Node3D" parent="Environment"]
+
+[node name="Tree1" type="Node3D" parent="Environment/Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -8)
+
+[node name="Trunk" type="CSGCylinder3D" parent="Environment/Trees/Tree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+use_collision = true
+radius = 0.4
+height = 3.0
+material = SubResource("StandardMaterial3D_trunk")
+
+[node name="Leaves" type="CSGSphere3D" parent="Environment/Trees/Tree1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 0)
+use_collision = true
+radius = 2.0
+material = SubResource("StandardMaterial3D_leaves")
+
+[node name="Tree2" type="Node3D" parent="Environment/Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1, -12)
+
+[node name="Trunk" type="CSGCylinder3D" parent="Environment/Trees/Tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+use_collision = true
+radius = 0.5
+height = 3.5
+material = SubResource("StandardMaterial3D_trunk")
+
+[node name="Leaves" type="CSGSphere3D" parent="Environment/Trees/Tree2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+use_collision = true
+radius = 2.5
+material = SubResource("StandardMaterial3D_leaves")
+
+[node name="Tree3" type="Node3D" parent="Environment/Trees"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, 15)
+
+[node name="Trunk" type="CSGCylinder3D" parent="Environment/Trees/Tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+use_collision = true
+radius = 0.3
+height = 2.8
+material = SubResource("StandardMaterial3D_trunk")
+
+[node name="Leaves" type="CSGSphere3D" parent="Environment/Trees/Tree3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2, 0)
+use_collision = true
+radius = 1.8
+material = SubResource("StandardMaterial3D_leaves")
+
+[node name="Flowers" type="Node3D" parent="Environment"]
+
+[node name="Flower1" type="RigidBody3D" parent="Environment/Flowers" groups=["interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0.5, -3)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Environment/Flowers/Flower1"]
+radius = 0.2
+material = SubResource("StandardMaterial3D_flower1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Flowers/Flower1"]
+shape = SubResource("SphereShape3D_flower")
+
+[node name="Flower2" type="RigidBody3D" parent="Environment/Flowers" groups=["interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 0.5, -2.8)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Environment/Flowers/Flower2"]
+radius = 0.2
+material = SubResource("StandardMaterial3D_flower2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Flowers/Flower2"]
+shape = SubResource("SphereShape3D_flower")
+
+[node name="Flower3" type="RigidBody3D" parent="Environment/Flowers" groups=["interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.5, -2.5)
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Environment/Flowers/Flower3"]
+radius = 0.2
+material = SubResource("StandardMaterial3D_flower1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Environment/Flowers/Flower3"]
+shape = SubResource("SphereShape3D_flower")
+
+[node name="Fence" type="Node3D" parent="Environment"]
+
+[node name="Post1" type="CSGBox3D" parent="Environment/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.5, 5)
+use_collision = true
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_fence")
+
+[node name="Post2" type="CSGBox3D" parent="Environment/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 5)
+use_collision = true
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_fence")
+
+[node name="Post3" type="CSGBox3D" parent="Environment/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.5, 5)
+use_collision = true
+size = Vector3(0.2, 1, 0.2)
+material = SubResource("StandardMaterial3D_fence")
+
+[node name="Rail1" type="CSGBox3D" parent="Environment/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.7, 5)
+use_collision = true
+size = Vector3(6.2, 0.1, 0.1)
+material = SubResource("StandardMaterial3D_fence")
+
+[node name="Rail2" type="CSGBox3D" parent="Environment/Fence"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.3, 5)
+use_collision = true
+size = Vector3(6.2, 0.1, 0.1)
+material = SubResource("StandardMaterial3D_fence")
